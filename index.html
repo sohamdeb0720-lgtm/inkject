@@ -137,20 +137,9 @@ body{background:#000;color:#e8e4df;font-family:'Cormorant Garamond',serif;font-w
 <script>
 (() => {
   const videos = [document.getElementById('filmVideoA'), document.getElementById('filmVideoB')];
-  const scenes = [...document.querySelectorAll('.film-scene')];
-  const progressBar = document.getElementById('filmProgress');
   const count = document.getElementById('filmSceneCount');
-  const hint = document.querySelector('.film-hint');
   if (videos.some(v => !v)) return;
-
   let active = 0;
-  let sceneTimer = 0;
-
-  function showScene(index) {
-    const i = index % scenes.length;
-    scenes.forEach((scene, n) => scene.classList.toggle('active', n === i));
-    if (count) count.textContent = String(i + 1).padStart(2, '0');
-  }
 
   function playVideo(index) {
     active = index;
@@ -162,29 +151,40 @@ body{background:#000;color:#e8e4df;font-family:'Cormorant Garamond',serif;font-w
     try { current.currentTime = 0; } catch (_) {}
     const promise = current.play();
     if (promise && promise.catch) promise.catch(() => {});
-    showScene(index * 2);
   }
 
-  videos.forEach((video, index) => {
+  // The film plays continuously and independently of page scrolling.
+  videos.forEach(video => {
     video.loop = false;
     video.muted = true;
     video.playsInline = true;
-    video.addEventListener('timeupdate', () => {
-      if (index !== active || !Number.isFinite(video.duration) || !video.duration) return;
-      const p = video.currentTime / video.duration;
-      if (progressBar) progressBar.style.width = (p * 100) + '%';
-      showScene(index * 2 + (p > .5 ? 1 : 0));
-    });
-    video.addEventListener('ended', () => playVideo((index + 1) % videos.length));
+    video.addEventListener('ended', () => playVideo((active + 1) % videos.length));
   });
 
-  if (hint) hint.innerHTML = '<span class="hint-line"></span><span>INKJECT · THE ART IN MOTION</span>';
+  // Scrolling changes only the small 01 / 04 counter.
+  let ticking = false;
+  function updateCounter() {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const step = Math.min(3, Math.floor(progress * 4));
+    if (count) count.textContent = String(step + 1).padStart(2, '0');
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateCounter);
+      ticking = true;
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateCounter);
+  updateCounter();
+
   playVideo(0);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) videos[active].pause();
     else {
-      const p = videos[active].play();
-      if (p && p.catch) p.catch(() => {});
+      const promise = videos[active].play();
+      if (promise && promise.catch) promise.catch(() => {});
     }
   });
 })();
