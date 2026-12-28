@@ -265,24 +265,22 @@ footer .brand .brand-name{display:inline-block!important;visibility:visible!impo
 
 
 
-/* Explicitly render the supplied contact sheet and crop each artwork cell. */
-.art-gallery .art-tile{position:relative;overflow:hidden;min-height:0;background:#080808;border:1px solid #292725}
-.art-gallery .art-tile img{position:absolute;display:block;width:400%;height:300%;max-width:none;object-fit:fill;left:0;top:0;max-height:none;filter:brightness(.96);transition:filter .45s ease;transform:none}
-.art-gallery .art-tile-1 img{left:0;top:0}
-.art-gallery .art-tile-2 img{left:-100%;top:0}
-.art-gallery .art-tile-3 img{left:-200%;top:0}
-.art-gallery .art-tile-4 img{left:-300%;top:0}
-.art-gallery .art-tile-5 img{left:0;top:-100%}
-.art-gallery .art-tile-6 img{left:-100%;top:-100%}
-.art-gallery .art-tile-7 img{left:-200%;top:-100%}
-.art-gallery .art-tile-8 img{left:-300%;top:-100%}
-.art-gallery .art-tile-9 img{left:0;top:-200%}
-.art-gallery .art-tile-10 img{left:-100%;top:-200%}
-.art-gallery .art-tile-11 img{left:-200%;top:-200%}
-.art-gallery .art-tile-12 img{left:-300%;top:-200%}
-.art-gallery .art-tile:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.78));pointer-events:none}
-.art-gallery .art-tile span{position:absolute;z-index:2;left:16px;bottom:15px;font:500 12px/1.3 'Cormorant Garamond',serif;letter-spacing:1.7px;color:#f4f0e9;text-transform:uppercase}
-@media(max-width:760px){.art-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(180px,58vw,270px);gap:9px}}
+
+/* Final gallery render: use the verified 4x3 supplied artwork sheet as CSS backgrounds. */
+.art-gallery .art-tile{position:relative;overflow:hidden;min-height:0;background-color:#080808;background-image:url('/inkject/assets/ink-art-sprite.webp');background-repeat:no-repeat;background-size:400% 300%;border:1px solid #292725}
+.art-gallery .art-tile img{display:none!important}
+.art-gallery .art-tile-1{background-position:0% 0%}
+.art-gallery .art-tile-2{background-position:33.333333% 0%}
+.art-gallery .art-tile-3{background-position:66.666667% 0%}
+.art-gallery .art-tile-4{background-position:100% 0%}
+.art-gallery .art-tile-5{background-position:0% 50%}
+.art-gallery .art-tile-6{background-position:33.333333% 50%}
+.art-gallery .art-tile-7{background-position:66.666667% 50%}
+.art-gallery .art-tile-8{background-position:100% 50%}
+.art-gallery .art-tile-9{background-position:0% 100%}
+.art-gallery .art-tile-10{background-position:33.333333% 100%}
+.art-gallery .art-tile-11{background-position:66.666667% 100%}
+.art-gallery .art-tile-12{background-position:100% 100%}
 
 </style>
 </head><body><div class="topline"></div>
