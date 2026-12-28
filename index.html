@@ -108,6 +108,29 @@ body{background:#000;color:#e8e4df;font-family:'Cormorant Garamond',serif;font-w
 .footer{background:#000;border-color:#242222}
 @media(max-width:760px){.brand{font-size:28px}.hero h1{font-size:clamp(62px,16vw,100px)}.film-scene h1,.film-scene h2{font-size:clamp(48px,11vw,76px);line-height:.98}}
 
+
+/* Final hero type scale and tighter copy spacing */
+.film-scenes{padding:0 6% 10%}
+.film-scene{max-width:760px}
+.film-scene h1,.film-scene h2{
+  font-size:clamp(46px,5.4vw,76px);
+  line-height:.94;
+  letter-spacing:-.6px;
+  margin:12px 0 10px;
+  max-width:760px;
+}
+.film-scene h1 span,.film-scene h2 span{display:block}
+.film-scene p{
+  max-width:390px;
+  font-size:13px;
+  line-height:1.45;
+  margin:12px 0 18px;
+}
+@media(max-width:760px){
+  .film-scene h1,.film-scene h2{font-size:clamp(40px,10vw,62px);line-height:.96;margin:10px 0 8px}
+  .film-scene p{font-size:12px;line-height:1.4;margin:10px 0 16px}
+}
+
 </style>
 </head><body><div class="topline"></div>
 <header class="nav"><a class="brand" href="#home"><i>✕</i> INKJECT<span>TATTOO STUDIO</span></a><nav class="navlinks"><a href="#home">Home</a><a href="#styles">Styles</a><a href="#work">Our work</a><a href="#studio">Studio</a><a href="#book">Contact</a></nav><a class="btn" href="#book">Book a session ↗</a></header>
