@@ -235,9 +235,16 @@ body{background:#000;color:#e8e4df;font-family:'Cormorant Garamond',serif;font-w
   pointer-events:none;
   background:linear-gradient(90deg,rgba(0,0,0,.24),rgba(0,0,0,.08)),linear-gradient(0deg,rgba(0,0,0,.2),transparent 55%);
 }
+.brand{width:auto;height:68px;flex:0 0 auto;display:flex;align-items:center;gap:17px}
+.brand img{width:76px;height:68px;flex:0 0 76px;object-fit:contain;object-position:center;filter:none;mix-blend-mode:normal}
+.brand-name{display:block;color:#eeeae3;font-family:'Cormorant Garamond',serif;font-size:clamp(19px,2vw,27px);font-weight:700;letter-spacing:2.5px;white-space:nowrap;line-height:1}
+.footer .brand{gap:14px}
+.footer .brand img{width:58px;height:54px;flex-basis:58px}
+.footer .brand-name{font-size:18px}
+@media(max-width:760px){.brand{height:54px;gap:10px}.brand img{width:54px;height:54px;flex-basis:54px}.brand-name{font-size:17px;letter-spacing:1.6px}.footer .brand img{width:48px;height:48px;flex-basis:48px}.footer .brand-name{font-size:16px}}
 </style>
 </head><body><div class="topline"></div>
-<header class="nav"><a class="brand" href="#home" aria-label="Ajit Patikar — INKJECT Tattoo Studio"><img src="assets/ajit-patikar-logo-transparent.png" alt="Ajit Patikar Nagaland tattoo studio logo"></a><nav class="navlinks"><a href="#home">Home</a><a href="#styles">Styles</a><a href="#work">Our work</a><a href="#studio">Studio</a><a href="#book">Contact</a></nav><a class="btn" href="https://wa.me/919774393007?text=Hi%20INKJECT%2C%20I%27d%20like%20to%20book%20a%20tattoo%20session." target="_blank" rel="noopener">Book a session ↗</a></header>
+<header class="nav"><a class="brand" href="#home" aria-label="Ajit Patikar — INKJECT Tattoo Studio"><img src="assets/ajit-patikar-logo-transparent.png" alt="Ajit Patikar Nagaland tattoo studio logo"><span class="brand-name">AJIT PATIKAR</span></a><nav class="navlinks"><a href="#home">Home</a><a href="#styles">Styles</a><a href="#work">Our work</a><a href="#studio">Studio</a><a href="#book">Contact</a></nav><a class="btn" href="https://wa.me/919774393007?text=Hi%20INKJECT%2C%20I%27d%20like%20to%20book%20a%20tattoo%20session." target="_blank" rel="noopener">Book a session ↗</a></header>
 <main><section class="scroll-film" id="home" aria-label="INKJECT tattoo film">
   <div class="film-stage">
     <video class="film-video is-active" id="filmVideoA" muted playsinline preload="auto" poster="assets/IMG_0852.webp"><source src="assets/hero-video.mp4" type="video/mp4"></video>
@@ -270,7 +277,7 @@ body{background:#000;color:#e8e4df;font-family:'Cormorant Garamond',serif;font-w
 </div></section>
 <section class="section process" id="studio"><div class="process-media"><video autoplay muted loop playsinline poster="assets/IMG_0844.webp"><source src="assets/detail-video.mp4" type="video/mp4"></video></div><div class="process-copy"><div class="eyebrow">The INKJECT experience</div><h2>Good work.<br>Good people.<br><span style="color:var(--yellow)">Real stories.</span></h2><p>Every session is personal. We take time to understand your idea, refine the design and create a piece you’ll be proud to carry. From the first conversation to the final detail, the focus stays on the work.</p><div class="facts"><div class="fact"><strong>01:01</strong><span>One-to-one focus</span></div><div class="fact"><strong>100%</strong><span>Custom mindset</span></div></div><a class="btn" href="https://wa.me/919774393007?text=Hi%20INKJECT%2C%20I%27d%20like%20to%20book%20a%20tattoo%20session." target="_blank" rel="noopener">Talk about your idea ↗</a></div></section>
 <section class="booking" id="book"><div class="eyebrow">Your next chapter starts here</div><h2>Got an idea?<br>Let's make it permanent.</h2><p>Tell us what you have in mind. Get in touch with INKJECT Tattoo Studio to discuss your design and plan a session.</p><a class="btn" href="https://wa.me/919774393007?text=Hi%20INKJECT%2C%20I%27d%20like%20to%20book%20a%20tattoo%20session." target="_blank" rel="noopener">Enquire about a session ↗</a></section></main>
-<footer class="footer"><a class="brand" href="#home" aria-label="Ajit Patikar — INKJECT Tattoo Studio"><img src="assets/ajit-patikar-logo-transparent.png" alt="Ajit Patikar Nagaland tattoo studio logo"></a><span>Custom ink. Personal stories.</span><span>© INKJECT TATTOO STUDIO</span></footer>
+<footer class="footer"><a class="brand" href="#home" aria-label="Ajit Patikar — INKJECT Tattoo Studio"><img src="assets/ajit-patikar-logo-transparent.png" alt="Ajit Patikar Nagaland tattoo studio logo"><span class="brand-name">AJIT PATIKAR</span></a><span>Custom ink. Personal stories.</span><span>© INKJECT TATTOO STUDIO</span></footer>
 
 
 <script>
