@@ -264,23 +264,24 @@ footer .brand .brand-name{display:inline-block!important;visibility:visible!impo
 @media(max-width:760px){#work .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(160px,48vw,230px);gap:9px}#work .gallery-grid figure:first-child{grid-row:span 2;grid-column:span 1}#work .gallery-grid figure:nth-child(6){grid-row:span 1}#work .gallery-grid figure:nth-child(9){grid-column:span 2}}
 
 
-/* Real supplied tattoo artwork contact sheet — 4 columns x 3 rows */
-.art-gallery{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(210px,22vw,310px);gap:12px}
-.art-gallery .art-tile{position:relative;overflow:hidden;min-height:0;background-image:url('assets/ink-art-sprite.webp');background-repeat:no-repeat;background-size:400% 300%;background-position:var(--art-x) var(--art-y);border:1px solid #292725}
-.art-gallery .art-tile:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.82))}
-.art-gallery .art-tile span{position:absolute;z-index:1;left:16px;bottom:15px;font:500 12px/1.3 'Cormorant Garamond',serif;letter-spacing:1.7px;color:#f4f0e9;text-transform:uppercase}
-.art-gallery .art-tile-1{--art-x:0%;--art-y:0%}
-.art-gallery .art-tile-2{--art-x:33.333333333333336%;--art-y:0%}
-.art-gallery .art-tile-3{--art-x:66.66666666666667%;--art-y:0%}
-.art-gallery .art-tile-4{--art-x:100%;--art-y:0%}
-.art-gallery .art-tile-5{--art-x:0%;--art-y:50%}
-.art-gallery .art-tile-6{--art-x:33.333333333333336%;--art-y:50%}
-.art-gallery .art-tile-7{--art-x:66.66666666666667%;--art-y:50%}
-.art-gallery .art-tile-8{--art-x:100%;--art-y:50%}
-.art-gallery .art-tile-9{--art-x:0%;--art-y:100%}
-.art-gallery .art-tile-10{--art-x:33.333333333333336%;--art-y:100%}
-.art-gallery .art-tile-11{--art-x:66.66666666666667%;--art-y:100%}
-.art-gallery .art-tile-12{--art-x:100%;--art-y:100%}
+
+/* Explicitly render the supplied contact sheet and crop each artwork cell. */
+.art-gallery .art-tile{position:relative;overflow:hidden;min-height:0;background:#080808;border:1px solid #292725}
+.art-gallery .art-tile img{position:absolute;display:block;width:400%;height:300%;max-width:none;object-fit:fill;left:calc(var(--art-col)*-100%);top:calc(var(--art-row)*-100%);filter:brightness(.96);transition:transform .65s ease,filter .45s ease;transform-origin:center}
+.art-gallery .art-tile-1{--art-col:0;--art-row:0}
+.art-gallery .art-tile-2{--art-col:1;--art-row:0}
+.art-gallery .art-tile-3{--art-col:2;--art-row:0}
+.art-gallery .art-tile-4{--art-col:3;--art-row:0}
+.art-gallery .art-tile-5{--art-col:0;--art-row:1}
+.art-gallery .art-tile-6{--art-col:1;--art-row:1}
+.art-gallery .art-tile-7{--art-col:2;--art-row:1}
+.art-gallery .art-tile-8{--art-col:3;--art-row:1}
+.art-gallery .art-tile-9{--art-col:0;--art-row:2}
+.art-gallery .art-tile-10{--art-col:1;--art-row:2}
+.art-gallery .art-tile-11{--art-col:2;--art-row:2}
+.art-gallery .art-tile-12{--art-col:3;--art-row:2}
+.art-gallery .art-tile:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.78));pointer-events:none}
+.art-gallery .art-tile span{position:absolute;z-index:2;left:16px;bottom:15px;font:500 12px/1.3 'Cormorant Garamond',serif;letter-spacing:1.7px;color:#f4f0e9;text-transform:uppercase}
 @media(max-width:760px){.art-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(180px,58vw,270px);gap:9px}}
 
 </style>
@@ -309,18 +310,18 @@ footer .brand .brand-name{display:inline-block!important;visibility:visible!impo
 <a class="style" href="assets/IMG_0859.webp" target="_blank" rel="noopener noreferrer" aria-label="Open custom tattoo artwork"><img src="assets/IMG_0859.webp" alt="Custom tattoo portrait artwork by Ajit Patikar" loading="lazy"><strong>Custom work ↗</strong></a>
 </div></section>
 <section class="section" id="work"><div class="section-head"><div><div class="eyebrow">Made here. Worn forever.</div><h2>Inside the ink.</h2></div><p>A closer look at the craft, the details and the moments behind each finished piece.</p></div><div class="gallery-grid art-gallery">
-<figure class="art-tile art-tile-1" role="img" aria-label="01 — Tiger realism by Ajit Patikar"><span>01 — Tiger realism</span></figure>
-<figure class="art-tile art-tile-2" role="img" aria-label="02 — Skull ink by Ajit Patikar"><span>02 — Skull ink</span></figure>
-<figure class="art-tile art-tile-3" role="img" aria-label="03 — Geisha detail by Ajit Patikar"><span>03 — Geisha detail</span></figure>
-<figure class="art-tile art-tile-4" role="img" aria-label="04 — Japanese sleeve by Ajit Patikar"><span>04 — Japanese sleeve</span></figure>
-<figure class="art-tile art-tile-5" role="img" aria-label="05 — Hand tattoo by Ajit Patikar"><span>05 — Hand tattoo</span></figure>
-<figure class="art-tile art-tile-6" role="img" aria-label="06 — Polynesian work by Ajit Patikar"><span>06 — Polynesian work</span></figure>
-<figure class="art-tile art-tile-7" role="img" aria-label="07 — Dragon composition by Ajit Patikar"><span>07 — Dragon composition</span></figure>
-<figure class="art-tile art-tile-8" role="img" aria-label="08 — Hannya mask by Ajit Patikar"><span>08 — Hannya mask</span></figure>
-<figure class="art-tile art-tile-9" role="img" aria-label="09 — Koi artwork by Ajit Patikar"><span>09 — Koi artwork</span></figure>
-<figure class="art-tile art-tile-10" role="img" aria-label="10 — Octopus ink by Ajit Patikar"><span>10 — Octopus ink</span></figure>
-<figure class="art-tile art-tile-11" role="img" aria-label="11 — Fine-line detail by Ajit Patikar"><span>11 — Fine-line detail</span></figure>
-<figure class="art-tile art-tile-12" role="img" aria-label="12 — Signature piece by Ajit Patikar"><span>12 — Signature piece</span></figure>
+<figure class="art-tile art-tile-1" aria-label="Tiger realism by Ajit Patikar"><img src="assets/ink-art-sprite.webp" alt="Tiger realism tattoo artwork by Ajit Patikar" loading="lazy"><span>01 — Tiger realism</span></figure>
+<figure class="art-tile art-tile-2" aria-label="Skull ink by Ajit Patikar"><img src="assets/ink-art-sprite.webp" alt="Skull ink tattoo artwork by Ajit Patikar" loading="lazy"><span>02 — Skull ink</span></figure>
+<figure class="art-tile art-tile-3" aria-label="Geisha detail by Ajit Patikar"><img src="assets/ink-art-sprite.webp" alt="Geisha detail tattoo artwork by Ajit Patikar" loading="lazy"><span>03 — Geisha detail</span></figure>
+<figure class="art-tile art-tile-4" aria-label="Japanese sleeve by Ajit Patikar"><img src="assets/ink-art-sprite.webp" alt="Japanese sleeve tattoo artwork by Ajit Patikar" loading="lazy"><span>04 — Japanese sleeve</span></figure>
+<figure class="art-tile art-tile-5" aria-label="Hand tattoo by Ajit Patikar"><img src="assets/ink-art-sprite.webp" alt="Hand tattoo tattoo artwork by Ajit Patikar" loading="lazy"><span>05 — Hand tattoo</span></figure>
+<figure class="art-tile art-tile-6" aria-label="Polynesian work by Ajit Patikar"><img src="assets/ink-art-sprite.webp" alt="Polynesian work tattoo artwork by Ajit Patikar" loading="lazy"><span>06 — Polynesian work</span></figure>
+<figure class="art-tile art-tile-7" aria-label="Dragon composition by Ajit Patikar"><img src="assets/ink-art-sprite.webp" alt="Dragon composition tattoo artwork by Ajit Patikar" loading="lazy"><span>07 — Dragon composition</span></figure>
+<figure class="art-tile art-tile-8" aria-label="Hannya mask by Ajit Patikar"><img src="assets/ink-art-sprite.webp" alt="Hannya mask tattoo artwork by Ajit Patikar" loading="lazy"><span>08 — Hannya mask</span></figure>
+<figure class="art-tile art-tile-9" aria-label="Koi artwork by Ajit Patikar"><img src="assets/ink-art-sprite.webp" alt="Koi artwork tattoo artwork by Ajit Patikar" loading="lazy"><span>09 — Koi artwork</span></figure>
+<figure class="art-tile art-tile-10" aria-label="Octopus ink by Ajit Patikar"><img src="assets/ink-art-sprite.webp" alt="Octopus ink tattoo artwork by Ajit Patikar" loading="lazy"><span>10 — Octopus ink</span></figure>
+<figure class="art-tile art-tile-11" aria-label="Fine-line detail by Ajit Patikar"><img src="assets/ink-art-sprite.webp" alt="Fine-line detail tattoo artwork by Ajit Patikar" loading="lazy"><span>11 — Fine-line detail</span></figure>
+<figure class="art-tile art-tile-12" aria-label="Signature piece by Ajit Patikar"><img src="assets/ink-art-sprite.webp" alt="Signature piece tattoo artwork by Ajit Patikar" loading="lazy"><span>12 — Signature piece</span></figure>
 </div></section>
 <section class="section process" id="studio"><div class="process-media"><video autoplay muted loop playsinline poster="assets/IMG_0844.webp"><source src="assets/detail-video.mp4" type="video/mp4"></video></div><div class="process-copy"><div class="eyebrow">The INKJECT experience</div><h2>Good work.<br>Good people.<br><span style="color:var(--yellow)">Real stories.</span></h2><p>Every session is personal. We take time to understand your idea, refine the design and create a piece you’ll be proud to carry. From the first conversation to the final detail, the focus stays on the work.</p><div class="facts"><div class="fact"><strong>01:01</strong><span>One-to-one focus</span></div><div class="fact"><strong>100%</strong><span>Custom mindset</span></div></div><a class="btn" href="https://wa.me/919774393007?text=Hi%20INKJECT%2C%20I%27d%20like%20to%20book%20a%20tattoo%20session." target="_blank" rel="noopener">Talk about your idea ↗</a></div></section>
 <section class="booking" id="book"><div class="eyebrow">Your next chapter starts here</div><h2>Got an idea?<br>Let's make it permanent.</h2><p>Tell us what you have in mind. Get in touch with INKJECT Tattoo Studio to discuss your design and plan a session.</p><a class="btn" href="https://wa.me/919774393007?text=Hi%20INKJECT%2C%20I%27d%20like%20to%20book%20a%20tattoo%20session." target="_blank" rel="noopener">Enquire about a session ↗</a></section></main>
